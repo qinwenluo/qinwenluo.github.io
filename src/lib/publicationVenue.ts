@@ -1,4 +1,5 @@
 const CCF_RANKS: Record<string, string> = {
+  AAAI: 'CCF-A',
   KDD: 'CCF-A',
   ICML: 'CCF-A',
   NEURIPS: 'CCF-A',
