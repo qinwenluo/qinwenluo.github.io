@@ -58,7 +58,8 @@ function normalizeLocale(locale: string): string {
 function readConfigFromPath(configPath: string): Partial<SiteConfig> | null {
   try {
     const fileContent = fs.readFileSync(configPath, 'utf-8');
-    return parse(fileContent) as unknown as Partial<SiteConfig>;
+    // React Server Components expect plain objects, while TOML tables may have null prototypes.
+    return structuredClone(parse(fileContent)) as unknown as Partial<SiteConfig>;
   } catch (error) {
     if ((error as NodeJS.ErrnoException).code === 'ENOENT') {
       return null;
