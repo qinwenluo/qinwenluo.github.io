@@ -24,5 +24,4 @@ title = "动态"
 id = "featured_publications"
 type = "publications"
 title = "论文"
-filter = "selected"
-limit = 5
+filter = "first-author-ccf-a"

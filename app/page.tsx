@@ -5,6 +5,7 @@ import HomePageClient, { type HomePageLocaleData } from '@/components/home/HomeP
 import { Publication } from '@/types/publication';
 import { BasePageConfig, PublicationPageConfig, TextPageConfig, CardPageConfig } from '@/types/page';
 import { getRuntimeI18nConfig } from '@/lib/i18n/config';
+import { getCcfRank } from '@/lib/publicationVenue';
 
 interface SectionConfig {
   id: string;
@@ -40,12 +41,17 @@ function processSections(sections: SectionConfig[], locale?: string): SectionCon
       case 'publications': {
         const bibtex = getBibtexContent('publications.bib', locale);
         const allPubs = parseBibTeX(bibtex, locale);
-        const filteredPubs = section.filter === 'selected'
-          ? allPubs.filter((p) => p.selected)
-          : allPubs;
+        let filteredPubs = allPubs;
+        if (section.filter === 'first-author-ccf-a') {
+          filteredPubs = allPubs.filter(
+            (p) => p.authors[0]?.isHighlighted && getCcfRank(p.journal || p.conference) === 'CCF-A',
+          );
+        } else if (section.filter === 'selected') {
+          filteredPubs = allPubs.filter((p) => p.selected);
+        }
         return {
           ...section,
-          publications: filteredPubs.slice(0, section.limit || 5),
+          publications: filteredPubs.slice(0, section.limit ?? (section.filter === 'first-author-ccf-a' ? undefined : 5)),
         };
       }
       case 'list': {

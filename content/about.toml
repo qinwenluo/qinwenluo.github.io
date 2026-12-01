@@ -24,5 +24,4 @@ title = "News"
 id = "featured_publications"
 type = "publications"
 title = "Publications"
-filter = "selected"
-limit = 5
+filter = "first-author-ccf-a"
